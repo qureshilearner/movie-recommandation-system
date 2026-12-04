@@ -31,13 +31,14 @@ from nltk.tokenize import word_tokenize
 import nltk
 
 for resource in ["stopwords", "punkt", "punkt_tab"]:
-    try:
-        nltk.data.find(
-            f"corpora/{resource}" if resource == "stopwords"
-            else f"tokenizers/{resource}"
-        )
-    except LookupError:
-        nltk.download(resource, quiet=True)
+    nltk.download(resource, quiet=True)
+    # try:
+    #     nltk.data.find(
+    #         f"corpora/{resource}" if resource == "stopwords"
+    #         else f"tokenizers/{resource}"
+    #     )
+    # except LookupError:
+    #     nltk.download(resource, quiet=True)
 
 TOP_N = 10
 DEFAULT_TITLE = "The Dark Knight Rises"
